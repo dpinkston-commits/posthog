@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daniel Pinkston — work, for PostHog</title>
 <meta name="description" content="Growth and GTM work by Daniel Pinkston, and a brief written for PostHog.">
-<!-- TODO before publishing: paste the PostHog snippet from your project settings here. -->
 <style>
   :root {
     --paper: #fbfaf6;
@@ -65,6 +64,12 @@
   .slot { aspect-ratio: 1; border: 1.5px dashed #c9c3b5; background: repeating-linear-gradient(-45deg, transparent 0 10px, #f2efe6 10px 11px);
           display: flex; align-items: flex-end; padding: 10px; font-family: var(--mono); font-size: 11.5px; color: var(--mute); }
 
+  .memes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin: 22px 0 22px 58px; }
+  .memes figure { margin: 0; }
+  .memes a { display: block; aspect-ratio: 1; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+  .memes img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .memes figcaption { font-family: var(--mono); font-size: 11.5px; color: var(--mute); margin-top: 6px; }
+
   .shots { display: grid; gap: 18px; margin: 22px 0 22px 58px; }
   .shots figure { margin: 0; }
   .shots img { width: 100%; display: block; border: 1px solid var(--rule); border-radius: 6px; }
@@ -107,9 +112,9 @@
 
   @media (max-width: 640px) {
     body { font-size: 17px; }
-    section p, h3, .meta, .stats, table, .caption, .creatives, .shots, blockquote.copy, .note, .issue, ul.why { margin-left: 0; }
+    section p, h3, .meta, .stats, table, .caption, .creatives, .memes, .shots, blockquote.copy, .note, .issue, ul.why { margin-left: 0; }
     table { width: 100%; }
-    .stats, .creatives { grid-template-columns: 1fr; }
+    .stats, .creatives, .memes { grid-template-columns: 1fr; }
     .sec-head { grid-template-columns: 34px 1fr; }
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -145,8 +150,8 @@
 <header class="hero">
   <div class="kicker">For the Growth Marketer role at PostHog</div>
   <h1>Start with where the audience is, and why they’re there.</h1>
-  <p class="lede">What I’m best at is the connective tissue. I treat every task like a K’nex set and work through problems like a deeply satisfying Wikipedia rabbit hole. I carry org-level context into the most granular decisions, and I pull threads until the pieces fit.</p>
-  <p class="lede">In practice that means working across the whole go-to-market: paid, creative, the website, tracking, outbound and the handoffs to sales. A good channel plan still fails if the site sends the wrong message, the tracking can’t see what worked, or sales never hears what customers said. Below are four pieces of work, a brief I wrote for you, four things I believe, and how I work.</p>
+  <p class="lede">What I’m best at is spotting the thread worth pulling. A sales rep’s throwaway line, a running joke in the team chat, a lead who names a subreddit nobody expected. I pull until there’s an ad, a page or an article on the other end, and then I measure what it did. On two separate occasions, the thread has turned out to be memes.</p>
+  <p class="lede">The threads rarely stay in one lane. A good ad still fails if the site sends the wrong message, the tracking can’t see what worked, or sales never hears what customers said, so I follow them into all of it. Below are four pieces of work, a brief I wrote for you, four things I believe, and how I work.</p>
   <ol class="toc">
     <li><span class="n">01</span><a href="#voice">Ads in the customer's own voice</a><span class="tag">Reddit · Meta</span></li>
     <li><span class="n">02</span><a href="#leap">More customers for less</a><span class="tag">Search · Social</span></li>
@@ -203,6 +208,12 @@
 
   <h3>Round two: Meta, 2025</h3>
   <p>At Hearth, which makes software for home-improvement contractors, memes fit for a different reason. Contractors already see memes and engage with them on Meta, so the format felt native. Humor was something this audience clearly responded to. We ran it as a company-wide contest: employees submitted memes, the GTM team voted, and the winners ran as paid social.</p>
+  <div class="memes">
+    <figure><a href="img/meme-forrest.jpg"><img src="img/meme-forrest.jpg" alt="Four-panel Forrest Gump meme with the Hearth logo: They got me set up with Concierge Financing. And said I didn't have to worry about talking to homeowners about financing because they'd do it for me. And I said That's good! One less thing." loading="lazy"></a><figcaption>Contest pick · Concierge Financing, as told by Forrest</figcaption></figure>
+    <figure><a href="img/meme-galaxy.jpg"><img src="img/meme-galaxy.jpg" alt="Expanding-brain meme: paying off today's energy drink 82 cents at a time, this week's tank of gas $12.50 at a time, this month's streaming subscriptions $20 at a time, and, at peak brain, this year's unexpected roof replacement $261 at a time." loading="lazy"></a><figcaption>Contest pick · pay-over-time logic, scaled up to a roof</figcaption></figure>
+    <figure><a href="img/meme-dazed.jpg"><img src="img/meme-dazed.jpg" alt="Dazed and Confused meme: You don't follow up with estimates? Be a lot cooler if you did." loading="lazy"></a><figcaption>Contest pick · for the contractor who never follows up on an estimate</figcaption></figure>
+    <figure><a href="img/meme-bus.jpg"><img src="img/meme-bus.jpg" alt="A sponsored Hearth post on Facebook: the two-sides-of-the-bus meme, with a gloomy rider labeled Contractors that don't offer payment plans and a cheerful one by the sunny window labeled Contractors who use Hearth. 739 reactions, 151 comments, 36 shares." loading="lazy"></a><figcaption>A regular top performer · this run: 739 reactions, 151 comments, 36 shares</figcaption></figure>
+  </div>
   <div class="stats">
     <div class="stat"><b>−18%</b><span>cost per sales-qualified lead, year over year: an all-time low</span></div>
     <div class="stat"><b>+37%</b><span>ICP and high-value SQLs, year over year, at the same time</span></div>
@@ -274,8 +285,7 @@
   <div class="meta">Hearth · direct mail via Lob · planned, shelved before the send</div>
   <p>Most B2B prospecting tools are built for people at desks. Contractors are a blind spot for them. They're mobile-first, many use a Gmail address instead of a company domain, they spend their days on job sites and in trucks, and they don't care about LinkedIn. Email sequences and LinkedIn ads mostly miss them.</p>
   <p>What they do have is a home base, and checking the mail is part of the routine. So the plan was a real letter in an envelope, not a postcard. It would go to 520 roofing companies that weren't in our CRM; I built the list and enriched it in Clay. Each letter previewed content our AI generator had made for <em>that</em> company.</p>
-  <p>The QR code was the mechanism. Scanning it traded an email address for the full file, which handed a mail-only prospect to lifecycle marketing so they could fold the person into a nurture sequence. The letter gets attention offline, and the QR code turns it into a contact the rest of the funnel can work.</p>
-  <p>It didn't ship; priorities moved before the first send. If I picked it up, I'd start with a 100-letter send against a matched holdout. I'd read it on QR scans, emails captured, and branded search in those zip codes.</p>
+  <p>It didn’t ship; priorities moved before the first send. It’s the closest I’ve come to running an offline channel, and I still think about it longingly to this day. If I picked it up, I’d start with a 100-letter send against a matched holdout. I’d read it on QR scans and branded search in those zip codes.</p>
 </section>
 
 <!-- 05 -->
@@ -325,7 +335,7 @@ Connect PostHog MCP and ask. Analytics, errors, replays and your warehouse, from
   <p>Contractors on Meta like having a platform to voice their opinion about anything and everything. On YouTube, they’re usually looking for an example of how to do something, or content made for their trade, from voices they trust. B2B Redditors come for ideas they can use, validation for their own ideas, or to commiserate. The same person can show up in all three places for three different reasons. The ad has to fit the reason, not just the place.</p>
 
   <h3>Self-reported attribution is panning for gold in a riverbed.</h3>
-  <p>Most of what you get is useless. The rare nugget is so valuable that it makes the rest worthwhile. My favorite came from the Reddit test in section 01. One lead named the exact subreddit where he’d seen the ad: one dedicated to shitposting about Legends of Runeterra, a digital trading-card game. That’s also why I believe in Reddit’s run-of-network ads. Tailored content in a relevant but unexpected place, where it doesn’t feel out of place, breaks through the mental spam filter like little else.</p>
+  <p>Most of what you get is useless. The rare nugget is so valuable that it makes the rest worthwhile. My favorite came from the Reddit test in section 01. One lead named the exact subreddit where he’d seen the ad: one dedicated to shitposting about Legends of Runeterra, a digital trading-card game. That’s also why I believe in Reddit’s run-of-network approach to ads. Tailored content in a relevant but unexpected spot, where it doesn’t feel out of place, breaks through the mental spam filter like little else.</p>
 
   <h3>The best ad ideas aren’t in the creative brief.</h3>
   <p>Sometimes they’re in support tickets and sales calls. More often they’re in the “unproductive” riffs during meetings, shower thoughts and the occasional dream. The meme contest was know-your-customer cranked up to 11. It captured the off-the-cuff things salespeople say that they hope their managers don’t catch, and definitely wouldn’t want read out at the all-hands. The reason it works: even in B2B, your buyers are still people. For now, at least.</p>
