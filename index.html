@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel Pinkston — work, for PostHog</title>
+<meta name="description" content="Growth and GTM work by Daniel Pinkston, and a brief written for PostHog.">
+<!-- TODO before publishing: paste the PostHog snippet from your project settings here. -->
+<style>
+  :root {
+    --paper: #fbfaf6;
+    --ink: #141414;
+    --mute: #66625a;
+    --rule: #dedad0;
+    --card: #ffffff;
+    --accent: #c4501a;
+    --hi: #fff2a8;
+    --serif: "Charter", "Iowan Old Style", Georgia, serif;
+    --display: "Iowan Old Style", "Charter", Georgia, serif;
+    --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--paper); color: var(--ink); }
+  body { font-family: var(--serif); font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+  /* masthead */
+  .top { display: flex; justify-content: space-between; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--rule);
+         font-family: var(--mono); font-size: 12.5px; color: var(--mute); }
+  .top nav a { color: var(--mute); text-decoration: none; margin-left: 18px; }
+  .top nav a:hover { color: var(--ink); }
+  header.hero { padding: 72px 0 48px; }
+  .kicker { font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-family: var(--display); font-size: clamp(38px, 6vw, 58px); line-height: 1.04; letter-spacing: -0.015em; margin: 14px 0 22px; }
+  .lede { font-size: 21px; color: #2a2a2a; max-width: 34em; }
+  .toc { list-style: none; margin-top: 36px; border-top: 1px solid var(--ink); }
+  .toc li { display: grid; grid-template-columns: 46px 1fr auto; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .toc .n, .toc .tag { font-family: var(--mono); font-size: 12.5px; color: var(--mute); }
+  .toc a { text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+
+  /* sections */
+  section { padding: 64px 0 8px; }
+  .sec-head { display: grid; grid-template-columns: 46px 1fr; gap: 12px; align-items: baseline; margin-bottom: 18px; }
+  .sec-head .n { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+  h2 { font-family: var(--display); font-size: 32px; line-height: 1.15; letter-spacing: -0.01em; }
+  .meta { font-family: var(--mono); font-size: 12.5px; color: var(--mute); margin: -6px 0 22px 58px; }
+  section p { margin: 0 0 16px 58px; }
+  h3 { font-family: var(--mono); font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin: 30px 0 10px 58px; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin: 26px 0 26px 58px; }
+  .stat { background: var(--card); padding: 16px 16px 14px; }
+  .stat b { display: block; font-family: var(--display); font-size: 34px; line-height: 1; letter-spacing: -0.02em; }
+  .stat span { display: block; font-size: 14px; color: var(--mute); margin-top: 8px; line-height: 1.35; }
+
+  table { border-collapse: collapse; width: calc(100% - 58px); margin: 8px 0 8px 58px; font-size: 15.5px; background: var(--card); border: 1px solid var(--rule); }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); }
+  th { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--mute); text-transform: uppercase; letter-spacing: .05em; }
+  td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.win td.w { font-weight: 700; }
+  .caption { font-family: var(--mono); font-size: 12px; color: var(--mute); margin: 6px 0 22px 58px; }
+
+  .creatives { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 22px 0 22px 58px; }
+  .slot { aspect-ratio: 1; border: 1.5px dashed #c9c3b5; background: repeating-linear-gradient(-45deg, transparent 0 10px, #f2efe6 10px 11px);
+          display: flex; align-items: flex-end; padding: 10px; font-family: var(--mono); font-size: 11.5px; color: var(--mute); }
+
+  blockquote.copy { margin: 18px 0 18px 58px; padding: 16px 20px; background: var(--card); border-left: 3px solid var(--ink); font-size: 17px; }
+  blockquote.copy .lbl { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--mute); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .05em; }
+
+  .note { margin: 22px 0 22px 58px; padding: 14px 18px; border: 1px solid var(--ink); font-size: 16.5px; }
+  .note b { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; display: block; margin-bottom: 4px; }
+
+  /* the brief, as an issue */
+  .issue { margin: 26px 0 10px 58px; background: var(--card); border: 1px solid var(--rule); }
+  .issue-head { padding: 18px 22px 14px; border-bottom: 1px solid var(--rule); }
+  .issue-head .t { font-family: var(--display); font-size: 22px; font-weight: 700; line-height: 1.25; }
+  .issue-head .t span { color: var(--mute); font-weight: 400; }
+  .chips { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; font-family: var(--mono); font-size: 11.5px; }
+  .chip { border: 1px solid var(--rule); border-radius: 999px; padding: 2px 10px; color: var(--mute); }
+  .chip.open { background: #1f7a3a; color: #fff; border-color: #1f7a3a; }
+  .issue-body { padding: 6px 22px 18px; font-size: 16.5px; }
+  .issue-body h4 { font-family: var(--mono); font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; margin: 20px 0 8px; }
+  .issue-body p, .issue-body ul { margin: 0 0 12px; }
+  .issue-body ul { padding-left: 20px; }
+  .ad { border: 1px solid var(--rule); padding: 14px 16px; margin: 10px 0; background: var(--paper); }
+  .ad .v { font-family: var(--mono); font-size: 11.5px; color: var(--accent); text-transform: uppercase; letter-spacing: .05em; }
+  .ad .c { font-size: 17.5px; margin-top: 6px; white-space: pre-line; }
+  .ad .i { font-size: 14.5px; color: var(--mute); margin-top: 8px; font-style: italic; }
+  .form { font-family: var(--mono); font-size: 14.5px; white-space: pre; line-height: 1.6; }
+
+  ul.why { list-style: none; margin: 4px 0 18px 58px; }
+  ul.why li { padding: 6px 0 6px 16px; border-left: 2px solid var(--rule); margin-bottom: 6px; font-size: 17px; }
+  ul.why b { font-weight: 700; }
+  section p b { font-weight: 700; }
+  #takes h3 { font-family: var(--display); font-size: 23px; line-height: 1.25; text-transform: none; letter-spacing: 0; font-weight: 600; margin-top: 30px; }
+  .lede + .lede { margin-top: 14px; }
+  .todo { background: var(--hi); padding: 0 3px; }
+  footer { margin: 80px 0 0; padding: 26px 0 60px; border-top: 1px solid var(--ink); font-family: var(--mono); font-size: 13px; color: var(--mute); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  footer a { color: var(--ink); }
+
+  @media (max-width: 640px) {
+    body { font-size: 17px; }
+    section p, h3, .meta, .stats, table, .caption, .creatives, blockquote.copy, .note, .issue, ul.why { margin-left: 0; }
+    table { width: 100%; }
+    .stats, .creatives { grid-template-columns: 1fr; }
+    .sec-head { grid-template-columns: 34px 1fr; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    header.hero > * { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
+    header.hero > *:nth-child(2) { animation-delay: .06s; } header.hero > *:nth-child(3) { animation-delay: .12s; } header.hero > *:nth-child(4) { animation-delay: .18s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <span>Daniel Pinkston</span>
+  <nav><a href="Daniel-Pinkston-Resume.pdf">Resume</a><a href="https://linkedin.com/in/danielpinkston">LinkedIn</a><a href="mailto:dpinkston@gmail.com">Email</a></nav>
+</div>
+
+<header class="hero">
+  <div class="kicker">For the Growth Marketer role at PostHog</div>
+  <h1>Start with where the audience is, and why they’re there.</h1>
+  <p class="lede">What I’m best at is the connective tissue. I treat every task like a K’nex set and work through problems like a deeply satisfying Wikipedia rabbit hole. I carry org-level context into the most granular decisions, and I pull threads until the pieces fit.</p>
+  <p class="lede">In practice that means working across the whole go-to-market: paid, creative, the website, tracking, outbound and the handoffs to sales. A good channel plan still fails if the site sends the wrong message, the tracking can’t see what worked, or sales never hears what customers said. Below are four pieces of work, a brief I wrote for you, three things I believe, and how I work.</p>
+  <ol class="toc">
+    <li><span class="n">01</span><a href="#voice">Ads in the customer's own voice</a><span class="tag">Reddit · Meta</span></li>
+    <li><span class="n">02</span><a href="#leap">More customers for less</a><span class="tag">Search · Social</span></li>
+    <li><span class="n">03</span><a href="#site">The website was two pivots behind</a><span class="tag">Web · GTM</span></li>
+    <li><span class="n">04</span><a href="#mail">Reaching people who don't live online</a><span class="tag">Direct mail</span></li>
+    <li><span class="n">05</span><a href="#brief">A brief for PostHog</a><span class="tag">Spec</span></li>
+    <li><span class="n">06</span><a href="#takes">Three things I believe</a><span class="tag">Takes</span></li>
+    <li><span class="n">07</span><a href="#how">How I work</a><span class="tag">Method</span></li>
+  </ol>
+</header>
+
+<!-- 01 -->
+<section id="voice">
+  <div class="sec-head"><span class="n">01</span><h2>Ads in the customer's own voice</h2></div>
+  <div class="meta">2022 · FP&amp;A software company, via Refine Labs · Reddit &nbsp;/&nbsp; 2025 · Hearth · Meta</div>
+
+  <p>Twice I've asked a whole company to make the ads. People submit memes, the best ones run. The memes are the visible part. The reasons it works matter more:</p>
+  <ul class="why">
+    <li><b>Supply from outside the creative queue.</b> New ideas arrive without waiting on a designer or an agency round.</li>
+    <li><b>The customer's voice, not marketing's.</b> Employees who talk to customers all day bring their language, their gripes and their sense of humor into the ads.</li>
+    <li><b>People beyond marketing get a real stake.</b> Sales, support and product take part in a way that helps the work instead of adding review steps.</li>
+  </ul>
+
+  <h3>Round one: Reddit, 2022</h3>
+  <p>The client sold FP&amp;A software to finance teams. Reddit fit for reasons that go beyond cheap reach:</p>
+  <ul class="why">
+    <li><b>The audience labels itself.</b> Someone in r/FPandA or r/excel has told you what they do.</li>
+    <li><b>Ads run across the whole site.</b> The ads follow those people for their whole time on Reddit, not just one subreddit visit.</li>
+    <li><b>Redditors punish bad advertising.</b> An ad has to earn attention or it gets ignored, or roasted.</li>
+    <li><b>It's where people research.</b> Reddit is a real source of opinions people trust, so showing up well there counts for more than a click.</li>
+  </ul>
+  <p>I shaped and ran the test across accounting, FP&amp;A, Excel and financial-close subreddits. Each audience got memes crowd-sourced from the client's team, product ads, problem ads and video.</p>
+
+  <div class="stats">
+    <div class="stat"><b>~10×</b><span>cheaper reach than LinkedIn ($4 vs $41 CPM)</span></div>
+    <div class="stat"><b>0.42%</b><span>CTR on the best meme, the top ad in the account <span class="todo">[vs Reddit's site-wide benchmark of __]</span></span></div>
+    <div class="stat"><b>39</b><span>people named Reddit when asked how they heard about the company, in six months</span></div>
+  </div>
+
+  <table>
+    <thead><tr><th>Subreddits · round</th><th class="r">Meme CTR</th><th class="r">Product ad CTR</th></tr></thead>
+    <tbody>
+      <tr><td>Accounting · first round</td><td class="r"><b>0.26%</b></td><td class="r">0.20%</td></tr>
+      <tr><td>FP&amp;A · first round</td><td class="r">0.21%</td><td class="r"><b>0.36%</b></td></tr>
+      <tr><td>FP&amp;A · refreshed, late March</td><td class="r"><b>0.38–0.42%</b></td><td class="r">0.23–0.25%</td></tr>
+      <tr><td>Excel · refreshed, late March</td><td class="r"><b>0.21–0.22%</b></td><td class="r">0.13%</td></tr>
+    </tbody>
+  </table>
+  <div class="caption">Dec 2021–May 2022, from the account's monthly reports. Video ads ran at 0.07–0.09% throughout.</div>
+
+  <p>The first FP&amp;A meme lost to the product ad. We didn't drop the format; we rewrote the memes. The refreshed versions beat everything else in the account. It earned Reddit a standing share of the budget and became the agency's Reddit playbook, which I wrote.</p>
+  <blockquote class="copy"><span class="lbl">From the brief · humor variant</span>"I love manually consolidating data from various sources," said no one ever.</blockquote>
+  <div class="note"><b>The part that outlived the campaign</b>The Excel-formula jokes in the ads landed well enough that they helped push the company to rename its annual customer conference around the same pun.</div>
+
+  <h3>Round two: Meta, 2025</h3>
+  <p>At Hearth, which makes software for home-improvement contractors, memes fit for a different reason. Contractors already see memes and engage with them on Meta, so the format felt native. Humor was something this audience clearly responded to. We ran it as a company-wide contest: employees submitted memes, the GTM team voted, and the winners ran as paid social.</p>
+  <div class="stats">
+    <div class="stat"><b>−18%</b><span>cost per sales-qualified lead, year over year: an all-time low</span></div>
+    <div class="stat"><b>+37%</b><span>ICP and high-value SQLs, year over year, at the same time</span></div>
+    <div class="stat"><b>Faster</b><span>creative development, with ideas coming from the whole company</span></div>
+  </div>
+  <p>Memes weren't the only reason for those numbers; a form rebuild helped too. My manager's review credited the contest with lowering cost per SQL, and I'll take "helped."</p>
+</section>
+
+<!-- 02 -->
+<section id="leap">
+  <div class="sec-head"><span class="n">02</span><h2>More customers for less</h2></div>
+  <div class="meta">2024 · Leap, sales software for home-improvement contractors</div>
+  <div class="stats">
+    <div class="stat"><b>+102%</b><span>new customers, H2 '23 → H1 '24</span></div>
+    <div class="stat"><b>−30%</b><span>customer acquisition cost</span></div>
+    <div class="stat"><b>~2×</b><span>ROAS, nearly doubled</span></div>
+  </div>
+  <p><span class="todo">[What you changed after paid moved in-house. See my note.]</span> With RevOps, I helped roll out HubSpot and built the UTM taxonomy behind our tracking, so we could see which channels produced customers, not just leads. With the in-house creative team, I shaped the paid creative strategy and helped carry it out.</p>
+</section>
+
+<!-- 03 -->
+<section id="site">
+  <div class="sec-head"><span class="n">03</span><h2>The website was two pivots behind</h2></div>
+  <div class="meta">May–Dec 2026 · Proxima, audience targeting for ecommerce advertisers · two-person marketing team</div>
+  <p>About two months after I joined, the GTM team refocused on selling audiences built from the company's purchase data. The website was two or three pivots behind that: six tools, led by AI creative, under a headline about creative fatigue. Read cold, it put us next to AI creative tools. That was only half right even while creative was the focus, and it was wrong now. Every channel we ran was sending people to a message the GTM team had already moved past.</p>
+  <p>We fixed it in two steps. First, in early summer, a quick rewrite of the top of the homepage: a headline about buyers, with customer proof moved up where people would see it. Then, in late October, the full redesign I project-managed with an outside agency.</p>
+
+  <table>
+    <thead><tr><th></th><th>May 2026<br>when I started</th><th>Summer 2026<br>interim</th><th>Late Oct 2026<br>redesign</th></tr></thead>
+    <tbody>
+      <tr><td>Headline</td><td>“Stop the slop.”</td><td>“Find the buyers who actually convert”</td><td>Same</td></tr>
+      <tr><td>Above the fold</td><td>Creative tools</td><td>Buyers, with customer proof</td><td>Buyers, and the data behind them</td></tr>
+      <tr><td>Menu</td><td>16 links, six of them products</td><td>Unchanged</td><td>6 links</td></tr>
+      <tr><td>Page order</td><td>Problem → how it works → stats</td><td>Proof moved to the top</td><td>Problem → how it works → proof → one ask</td></tr>
+    </tbody>
+  </table>
+  <div class="caption">From the public homepage, via the Internet Archive (May 10, Jul 16 and Nov 17, 2026 captures).</div>
+
+  <h3>The calls that were mine</h3>
+  <p>A homepage's jobs are to catch attention, say plainly who the product is for and what it does, and earn belief. The old one tried to do that for everyone at once.</p>
+  <p><b>Fix the top first.</b> I pushed for the overhaul, and for doing it in two steps. The full redesign would take months; the first screen visitors read could change in weeks.</p>
+  <p><b>Proof above the fold.</b> Results from real customers are the strongest thing a company has to sell with, so they went to the top in the interim version and stayed near the top after.</p>
+  <p><b>Paths, not one funnel.</b> The old site ran every visitor through the same flow. I fought for new menu labels, for regrouping the pages under them, and for dedicated journeys for different buyers. When you talk to everyone, you don't talk to anyone.</p>
+  <div class="creatives">
+    <div class="slot">May 2026 <span class="todo">[screenshot from your files]</span></div>
+    <div class="slot">summer interim <span class="todo">[if you have one]</span></div>
+    <div class="slot">redesign <span class="todo">[live site; I can capture]</span></div>
+  </div>
+
+  <h3>How it got made</h3>
+  <p>Every page started as a mock-up I built with Claude. I took it to our Head of Marketing and leadership, folded in their feedback, and handed it to the agency for a design pass and the build.</p>
+
+  <h3>Under the site</h3>
+  <p>The site was the visible part. Underneath it, I rebuilt Tag Manager and worked with a RevOps consultant to make the CRMs usable, so attribution worked for the first time. I also built a content motion on our own first-party data that started showing up in AI search. By December, a weekly tracker of 44 buyer questions across ChatGPT, Perplexity and Google AI Overviews showed ChatGPT ranking the company first every time it named it. <span class="todo">[Which post or page drove it?]</span> Last, I built an outbound motion on its own sending domains, separate from the main one.</p>
+
+  <h3>What I'd do next</h3>
+  <p>Proof has a shelf life. Meta's Andromeda update changed how ads find buyers, and case studies from before it say less about what the product does now. I'd retire those, close the gaps in our ability to produce our own results, put the effort into one or two really strong case studies, and rebuild the page around them.</p>
+</section>
+
+<!-- 04 -->
+<section id="mail">
+  <div class="sec-head"><span class="n">04</span><h2>Reaching people who don't live online</h2></div>
+  <div class="meta">Hearth · direct mail via Lob · planned, shelved before the send</div>
+  <p>Most B2B prospecting tools are built for people at desks. Contractors are a blind spot for them. They're mobile-first, many use a Gmail address instead of a company domain, they spend their days on job sites and in trucks, and they don't care about LinkedIn. Email sequences and LinkedIn ads mostly miss them.</p>
+  <p>What they do have is a home base, and checking the mail is part of the routine. So the plan was a real letter in an envelope, not a postcard. It would go to 520 roofing companies that weren't in our CRM; I built the list and enriched it in Clay. Each letter previewed content our AI generator had made for <em>that</em> company.</p>
+  <p>The QR code was the mechanism. Scanning it traded an email address for the full file, which handed a mail-only prospect to lifecycle marketing so they could fold the person into a nurture sequence. The letter gets attention offline, and the QR code turns it into a contact the rest of the funnel can work.</p>
+  <p>It didn't ship; priorities moved before the first send. If I picked it up, I'd start with a 100-letter send against a matched holdout. I'd read it on QR scans, emails captured, and branded search in those zip codes.</p>
+</section>
+
+<!-- 05 -->
+<section id="brief">
+  <div class="sec-head"><span class="n">05</span><h2>A brief for PostHog</h2></div>
+  <div class="meta">Spec work, in the format your team already uses. Product claims to be checked against your docs. <a href="https://gist.github.com/dpinkston-commits/023980147fd92da6b47c8ba6c846ec34">Also on GitHub as a gist.</a></div>
+  <p>PostHog now calls itself the context layer for your product, for you and your agents. The people who most need to hear that are building with coding agents and have never heard of PostHog. Their problem: an agent can ship a feature in an hour, and nobody can say whether anyone used it. That's a sincere problem with a funny shape, and PostHog is one of the few brands that could give it a weird recurring character.</p>
+
+  <div class="issue">
+    <div class="issue-head">
+      <div class="t">Art request: Shippolini, the agent who ships everything and knows nothing <span>#spec</span></div>
+      <div class="chips"><span class="chip open">Open</span><span class="chip">video</span><span class="chip">artwork</span><span class="chip">paid</span><span class="chip">awareness</span></div>
+    </div>
+    <div class="issue-body">
+      <h4>Outline</h4>
+      <p>A recurring mascot for the coding-agent era: <b>Shippolini</b>, an overconfident AI agent in internet-brainrot style who ships constantly and has no idea what happens next. Each episode is one pain point and ends the same way: a hedgehog with a clipboard, and PostHog. It's built as short, lo-fi, creator-style vertical videos, the kind a person makes rather than a brand. Post them as organic first, then put paid behind the ones people share.</p>
+      <h4>Reference</h4>
+      <p>Creg, the mascot Kyle Prue created as Head of Social at Fizz (<a href="https://www.linkedin.com/posts/kyleprue_introducing-fizzs-new-mascot-creg-full-share-6990376418190778369-vtL5/">his launch post</a>, <a href="https://www.youtube.com/watch?v=P7X8jfJlkRo">an example</a>). A weird mascot he made himself and ran in the brand's ads. Shippolini borrows the idea: a homemade character, not a polished brand asset.</p>
+      <h4>Episodes</h4>
+      <div class="ad"><div class="v">Ep. 1 · Product analytics</div><div class="c">Shippolini presents 31 features shipped before breakfast. Applause track. He asks who's used them. Silence.</div><div class="i">A hedgehog in the back slowly raises a sign: "ask PostHog."</div></div>
+      <div class="ad"><div class="v">Ep. 2 · The performance review</div><div class="c form">AGENT SELF-ASSESSMENT, Q4
+Features shipped ........ 31
+Features used ........... unknown
+Areas for growth ........ see above</div><div class="i">Read aloud, deadpan, by an HR hedgehog. Shippolini nods along.</div></div>
+      <div class="ad"><div class="v">Ep. 3 · Session replay</div><div class="c">Shippolini watches a replay of a user rage-clicking his new button for 40 seconds. Long pause. "I see."</div><div class="i">Cut to black. "Your agent can watch it too. PostHog MCP."</div></div>
+      <div class="ad"><div class="v">Ep. 4 · Error tracking</div><div class="c">Shippolini fixes one bug. Two appear. He fixes those. Four appear. He is thrilled with his productivity.</div><div class="i">Hedgehog hands him a stack trace without comment.</div></div>
+      <div class="ad"><div class="v">Control · Standard static</div><div class="c">Your agent shipped the feature. Did anyone use it?
+Connect PostHog MCP and ask. Analytics, errors, replays and your warehouse, from your editor.</div><div class="i">For Reddit and LinkedIn, to show what the weird version adds.</div></div>
+      <h4>Channels &amp; specs</h4>
+      <p>TikTok, YouTube Shorts, Instagram Reels and X: 9:16, 15–30s, with captions burned in. Reddit (r/ClaudeAI, r/cursor, r/ExperiencedDevs): stills from the episodes plus the control, 1:1 and 4:5.</p>
+      <h4>Measurement (no pixels)</h4>
+      <ul>
+        <li>Awareness: reach, engaged visits per dollar, shares and follows, branded search in the two weeks after each episode.</li>
+        <li>Demand: non-freemail org signups → MCP connected → billing activation → healthy orgs. Vanity URL <code>/r/shippolini</code> for direct traffic.</li>
+        <li>Episodes vs control: if the character doesn't beat the static on engaged visits per dollar by episode 3, rethink it.</li>
+        <li>Honest caveat: a character builds over episodes, not in a month. I'd report it anyway.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section id="takes">
+  <div class="sec-head"><span class="n">06</span><h2>Three things I believe</h2></div>
+
+  <h3>Knowing where your audience spends time isn’t enough. You need to know how, and why.</h3>
+  <p>Contractors on Meta like having a platform to voice their opinion about anything and everything. On YouTube, they’re usually looking for an example of how to do something, or content made for their trade, from voices they trust. B2B Redditors come for ideas they can use, validation for their own ideas, or to commiserate. The same person can show up in all three places for three different reasons. The ad has to fit the reason, not just the place.</p>
+
+  <h3>Self-reported attribution is panning for gold in a riverbed.</h3>
+  <p>Most of what you get is useless. The rare nugget is so valuable that it makes the rest worthwhile. My favorite came from the Reddit test in section 01. One lead named the exact subreddit where he’d seen the ad: one dedicated to shitposting about a digital trading-card game. That’s also why I believe in Reddit’s run-of-network ads. Tailored content in a relevant but unexpected place, where it doesn’t feel out of place, breaks through the mental spam filter like little else.</p>
+
+  <h3>The best ad ideas aren’t in the creative brief.</h3>
+  <p>Sometimes they’re in support tickets and sales calls. More often they’re in the “unproductive” riffs during meetings, shower thoughts and the occasional dream. The meme contest was know-your-customer cranked up to 11. It captured the off-the-cuff things salespeople say that they hope their managers don’t catch, and definitely wouldn’t want read out at the all-hands. The reason it works: even in B2B, your buyers are still people. For now, at least.</p>
+</section>
+
+<!-- 07 -->
+<section id="how">
+  <div class="sec-head"><span class="n">07</span><h2>How I work</h2></div>
+
+  <p><b>Systems first.</b> Whatever the task, I start by mapping what it touches: who sees it, what it feeds, what breaks if it’s wrong. That’s why my Proxima work ran from tracking to the website to outbound, and why I’ve ended up rebuilding tracking at Proxima, Leap and Aptivio.</p>
+
+  <p><b>Build the parts nobody sees.</b> I build tracking and attribution that tell the truth, CRMs people can use, and a UTM taxonomy everyone follows. At Proxima that meant rebuilding Tag Manager and the CRMs until attribution worked. At Leap it was the HubSpot rollout. At Aptivio, where I was the only marketer, it was defining the ICP from customer data and building lead scoring. I've also carried a monthly spend-pacing tool from job to job since I picked it up at Refine Labs, because budgets drift when nobody's watching.</p>
+
+  <p><b>Close the loop with the rest of the company.</b> Good marketing information should move both ways. At Proxima, I built an automated digest of recorded sales calls that told the GTM team what customers were asking about. At Hearth and Leap, I turned review-site feedback into sales enablement, and at Hearth I ran the referral program with sales. The meme contests worked the same way in reverse, bringing everyone else's knowledge into the ads.</p>
+
+  <p><b>If the tool doesn't exist, I build it.</b> I use AI to do the work myself, not just to plan it. Proxima's redesign started as page mock-ups I built in Claude. Clay enrichment at Hearth paid back about 30× and cut ICP classification from weeks to minutes. I keep a personal AI setup that holds my context, so every draft starts from what I already know. It follows one rule: every number has to carry its source.</p>
+
+  <p><b>Report it straight.</b> Checking this page against the original spreadsheets changed one of its stories. The FP&amp;A result looked like a loss in the summary numbers; the monthly data showed the refreshed memes winning. Where a result had more than one cause, the page says "helped."</p>
+
+  <!-- After installing PostHog, uncomment and add one line on what you saw:
+  <p>This page is measured with PostHog. ...</p> -->
+</section>
+
+<footer>
+  <span>Daniel Pinkston · Bayonne, NJ · US Eastern</span>
+  <span><a href="Daniel-Pinkston-Resume.pdf">Resume (PDF)</a> · <a href="mailto:dpinkston@gmail.com">dpinkston@gmail.com</a> · <a href="https://linkedin.com/in/danielpinkston">LinkedIn</a></span>
+</footer>
+
+</div>
+</body>
+</html>
