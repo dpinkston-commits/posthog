@@ -363,7 +363,7 @@ Connect PostHog MCP and ask. Analytics, errors, replays and your warehouse, from
   #shp { position: fixed; left: 18px; bottom: 18px; z-index: 9000; font-family: var(--mono); display: none; }
   #shp.on { display: block; }
   #shp .bot { width: 68px; height: 68px; cursor: pointer; background: none; border: 0; padding: 0; display: block; }
-  #shp .bot svg { width: 100%; height: 100%; display: block; animation: shp-bob 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
+  #shp .bot svg { overflow: visible; width: 100%; height: 100%; display: block; animation: shp-bob 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
   #shp.asleep .bot { width: 40px; height: 40px; opacity: .55; }
   #shp.asleep .bot svg { animation: none; }
   #shp .pupil { transition: transform .25s; }
@@ -382,8 +382,14 @@ Connect PostHog MCP and ask. Analytics, errors, replays and your warehouse, from
   #shp .acts { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
   #shp .acts button { font: inherit; font-size: 12px; border: 1.5px solid var(--ink); background: var(--paper); border-radius: 6px; padding: 4px 9px; cursor: pointer; }
   #shp .acts button:hover { background: var(--ink); color: #fff; }
+  #shp .gear { display: none; }
+  #shp.mining .gear { display: inline; }
+  #shp.mining .ant { display: none; }
+  #shp .axe { transform-box: view-box; transform-origin: 57px 54px; }
+  #shp.swing .axe { animation: shp-swing .45s ease-in-out 4; }
+  @keyframes shp-swing { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-30deg); } }
   @keyframes shp-bob { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-3px) rotate(-2deg); } }
-  @media (prefers-reduced-motion: reduce) { #shp .bot svg { animation: none; } #shp .bubble { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { #shp .bot svg, #shp .axe { animation: none !important; } #shp .bubble { transition: none; } }
   @media (max-width: 560px) { #shp { left: 10px; bottom: 10px; } #shp .bot { width: 54px; height: 54px; } #shp .bubble { bottom: 64px; font-size: 12.5px; } }
   @media print { #shp { display: none !important; } }
 </style>
@@ -407,8 +413,8 @@ Connect PostHog MCP and ask. Analytics, errors, replays and your warehouse, from
   </div>
   <button class="bot" type="button" aria-label="Shippolini, the page's agent. Click for help of questionable quality.">
     <svg viewBox="0 0 64 64" aria-hidden="true">
-      <line x1="32" y1="5" x2="32" y2="14" stroke="#141414" stroke-width="2.5"/>
-      <circle cx="32" cy="5" r="3.5" fill="#c4501a" stroke="#141414" stroke-width="2"/>
+      <g class="ant"><line x1="32" y1="5" x2="32" y2="14" stroke="#141414" stroke-width="2.5"/>
+      <circle cx="32" cy="5" r="3.5" fill="#c4501a" stroke="#141414" stroke-width="2"/></g>
       <rect x="7" y="14" width="50" height="40" rx="9" fill="#f3efe6" stroke="#141414" stroke-width="2.8"/>
       <rect x="13" y="20" width="38" height="25" rx="4" fill="#141414"/>
       <circle cx="24" cy="31" r="6.5" fill="#fff"/><circle class="pupil" cx="25.5" cy="32.5" r="2.8" fill="#141414"/>
@@ -416,6 +422,17 @@ Connect PostHog MCP and ask. Analytics, errors, replays and your warehouse, from
       <path d="M26 40 q7 4 13 -2" stroke="#7CFC8A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
       <rect x="17" y="54" width="8" height="5" rx="1.5" fill="#141414"/><rect x="39" y="54" width="8" height="5" rx="1.5" fill="#141414"/>
       <text x="32" y="51.5" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="5" fill="#141414">SHIP IT</text>
+      <g class="gear">
+        <g class="axe">
+          <line x1="57" y1="54" x2="70" y2="18" stroke="#8a5a2b" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M59 22 Q69 11 82 19" stroke="#141414" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+          <path d="M59 22 Q69 11 82 19" stroke="#9aa0a6" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+        <path d="M12 17 Q12 2 32 2 Q52 2 52 17 Z" fill="#f2b01e" stroke="#141414" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M32 2 V8" stroke="#141414" stroke-width="1.6"/>
+        <rect x="7" y="15" width="50" height="4.5" rx="2.2" fill="#f2b01e" stroke="#141414" stroke-width="2.2"/>
+        <circle cx="32" cy="11" r="3.8" fill="#fff6c8" stroke="#141414" stroke-width="1.8"/>
+      </g>
     </svg>
   </button>
 </div>
@@ -473,6 +490,44 @@ Connect PostHog MCP and ask. Analytics, errors, replays and your warehouse, from
     if (bubble.classList.contains('show')) { hide(); return; }
     var p = extras[xi++ % extras.length]; show(p, 'extra'); track('shippolini_clicked');
   };
+
+  // When the PostHog survey pops up ("How did you find this page?"), Shippolini goes prospecting.
+  var mined = false, minedEnd = false;
+  function mine(stage) {
+    if (stage === 'shown') {
+      if (mined) return; mined = true;
+      root.classList.add('on', 'mining', 'swing');
+      setTimeout(function () { root.classList.remove('swing'); }, 2000);
+      track('shippolini_mining');
+      // On small screens the survey and his bubble would overlap, so he just gears up.
+      if (innerWidth >= 700) show(['A survey! Self-reported attribution. I’m going in.', 'It’s a riverbed. You want a pan, not a pickaxe.'], 'survey_shown');
+      return;
+    }
+    if (!mined || minedEnd) return; minedEnd = true;
+    show(stage === 'sent'
+      ? ['We struck something! Gold? Gravel? Unclear.', 'That’s self-reported attribution. Section 06 explains.']
+      : ['No nuggets today.', 'Most days are like that. Still worth panning.'], 'survey_' + stage);
+  }
+  try {
+    if (window.posthog && posthog.on) posthog.on('eventCaptured', function (e) {
+      var n = e && e.event;
+      if (n === 'survey shown') mine('shown');
+      else if (n === 'survey sent') mine('sent');
+      else if (n === 'survey dismissed') mine('dismissed');
+    });
+  } catch (e) {}
+  // If capture is off (?me=1), no events fire, so watch for PostHog's survey element instead.
+  if ('MutationObserver' in window) {
+    var isSurvey = function (n) { return n.nodeType === 1 && /PostHogSurvey/.test(n.getAttribute('class') || ''); };
+    new MutationObserver(function (ms) {
+      try { if (!(window.posthog && posthog.has_opted_out_capturing && posthog.has_opted_out_capturing())) return; } catch (e) { return; }
+      ms.forEach(function (m) {
+        [].forEach.call(m.addedNodes, function (n) { if (isSurvey(n)) mine('shown'); });
+        [].forEach.call(m.removedNodes, function (n) { if (isSurvey(n)) mine('dismissed'); });
+      });
+    }).observe(document.body, { childList: true });
+  }
+  if (location.hostname !== 'dpinkston-commits.github.io') window.__shpMine = mine; // local testing only
 
   // Appear after the reader has had a moment with the page.
   setTimeout(function () {
