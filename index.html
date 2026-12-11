@@ -371,7 +371,7 @@ Connect PostHog MCP and ask. Analytics, errors, replays and your warehouse, from
 
 <!-- Shippolini: the page's resident agent. Original character for this portfolio. -->
 <style>
-  #shp { position: fixed; left: 18px; bottom: 18px; z-index: 9000; font-family: var(--mono); display: none; }
+  #shp { position: fixed; left: 18px; bottom: 18px; z-index: 9000; font-family: var(--mono); display: none; transition: bottom .35s ease; }
   #shp.on { display: block; }
   #shp .bot { width: 68px; height: 68px; cursor: pointer; background: none; border: 0; padding: 0; display: block; }
   #shp .bot svg { overflow: visible; width: 100%; height: 100%; display: block; animation: shp-bob 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
@@ -509,9 +509,19 @@ Connect PostHog MCP and ask. Analytics, errors, replays and your warehouse, from
 
   // When the PostHog survey pops up ("How did you find this page?"), Shippolini goes prospecting.
   var mined = false, minedEnd = false;
+  // On phones the survey card sits over his corner, so he climbs up and stands on top of it.
+  function dodge() {
+    if (innerWidth >= 700) return;
+    var host = document.querySelector('[class*=PostHogSurvey]'), r = host && host.shadowRoot; if (!r) return;
+    var box = [].map.call(r.querySelectorAll('*'), function (e) { return e.getBoundingClientRect(); })
+      .filter(function (b) { return b.width > 100 && b.height > 40; })
+      .sort(function (a, b) { return b.width * b.height - a.width * a.height; })[0];
+    if (box && box.left < 100 && box.top > 120) root.style.bottom = Math.round(innerHeight - box.top + 6) + 'px';
+  }
   function mine(stage) {
     if (stage === 'shown') {
       if (mined) return; mined = true;
+      setTimeout(dodge, 700);
       root.classList.add('on', 'mining', 'swing');
       setTimeout(function () { root.classList.remove('swing'); }, 2000);
       track('shippolini_mining');
@@ -520,6 +530,7 @@ Connect PostHog MCP and ask. Analytics, errors, replays and your warehouse, from
       return;
     }
     if (!mined || minedEnd) return; minedEnd = true;
+    root.style.bottom = '';
     show(stage === 'sent'
       ? ['We struck something! Gold? Gravel? Unclear.', 'That’s self-reported attribution. Section 06 explains.']
       : ['No nuggets today.', 'Most days are like that. Still worth panning.'], 'survey_' + stage);
