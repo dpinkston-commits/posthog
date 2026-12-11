@@ -65,6 +65,12 @@
   .slot { aspect-ratio: 1; border: 1.5px dashed #c9c3b5; background: repeating-linear-gradient(-45deg, transparent 0 10px, #f2efe6 10px 11px);
           display: flex; align-items: flex-end; padding: 10px; font-family: var(--mono); font-size: 11.5px; color: var(--mute); }
 
+  .shots { display: grid; gap: 18px; margin: 22px 0 22px 58px; }
+  .shots figure { margin: 0; }
+  .shots img { width: 100%; display: block; border: 1px solid var(--rule); border-radius: 6px; }
+  .shots figcaption { font-family: var(--mono); font-size: 11.5px; color: var(--mute); margin-top: 6px; }
+  .shots .slot { aspect-ratio: 16 / 7; }
+
   blockquote.copy { margin: 18px 0 18px 58px; padding: 16px 20px; background: var(--card); border-left: 3px solid var(--ink); font-size: 17px; }
   blockquote.copy .lbl { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--mute); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .05em; }
 
@@ -101,7 +107,7 @@
 
   @media (max-width: 640px) {
     body { font-size: 17px; }
-    section p, h3, .meta, .stats, table, .caption, .creatives, blockquote.copy, .note, .issue, ul.why { margin-left: 0; }
+    section p, h3, .meta, .stats, table, .caption, .creatives, .shots, blockquote.copy, .note, .issue, ul.why { margin-left: 0; }
     table { width: 100%; }
     .stats, .creatives { grid-template-columns: 1fr; }
     .sec-head { grid-template-columns: 34px 1fr; }
@@ -243,10 +249,10 @@
   <p><b>Fix the top first.</b> I pushed for the overhaul, and for doing it in two steps. The full redesign would take months; the first screen visitors read could change in weeks.</p>
   <p><b>Proof above the fold.</b> Results from real customers are the strongest thing a company has to sell with, so they went to the top in the interim version and stayed near the top after.</p>
   <p><b>Paths, not one funnel.</b> The old site ran every visitor through the same flow. I fought for new menu labels, for regrouping the pages under them, and for dedicated journeys for different buyers. When you talk to everyone, you don't talk to anyone.</p>
-  <div class="creatives">
-    <div class="slot">May 2026 <span class="todo">[screenshot from your files]</span></div>
-    <div class="slot">summer interim <span class="todo">[if you have one]</span></div>
-    <div class="slot">redesign <span class="todo">[live site; I can capture]</span></div>
+  <div class="shots">
+    <figure class="slot">May 2026 <span class="todo">[screenshot from your files]</span></figure>
+    <figure class="slot">summer interim <span class="todo">[screenshot from your files]</span></figure>
+    <figure><a href="img/site-redesign.png"><img src="img/site-redesign.png" alt="The redesigned Proxima homepage: the headline Find the buyers who actually convert, a two-line line about verified purchase data, and a Get a Demo button, under a six-link menu." loading="lazy"></a><figcaption>Late Oct 2026 · the redesign, live today</figcaption></figure>
   </div>
 
   <h3>How it got made</h3>
